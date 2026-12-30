@@ -7,6 +7,7 @@
     <title>𓆝 ⋆.˚꩜ Hazel A. vdW</title>
     <link rel="icon" type="image/png" href="images/logo-icon.png">
     <meta name="google-site-verification" content="74Tp2PqlQFBKe9vppk9mD_zyLt0tC-OxCHPtQGdlrKQ" />
+    <link rel="canonical" href="https://hazelvdw.github.io/">
 
     <!-- Link Swiper's CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
@@ -557,11 +558,11 @@ function createDiv(height, width) {
         font: 400 2.1rem/1 'Oswald', sans-serif; letter-spacing: .06em;
     }
     .pb-sign p { margin: 0; color: inherit; }
-    .pb-screw { position: absolute; width: 10px; height: 10px; border-radius: 50%; }
-    .pb-screw:nth-child(1) { top: 7px; left: 7px; --angle: 18deg; }
-    .pb-screw:nth-child(2) { top: 7px; right: 7px; --angle: -52deg; }
-    .pb-screw:nth-child(3) { bottom: 7px; left: 7px; --angle: 79deg; }
-    .pb-screw:nth-child(4) { bottom: 7px; right: 7px; --angle: -9deg; }
+    .pb-screw { position: absolute; width: 13px; height: 13px; border-radius: 50%; }
+    .pb-screw:nth-child(1) { top: 9px; left: 9px; --angle: 18deg; }
+    .pb-screw:nth-child(2) { top: 9px; right: 9px; --angle: -52deg; }
+    .pb-screw:nth-child(3) { bottom: 9px; left: 9px; --angle: 79deg; }
+    .pb-screw:nth-child(4) { bottom: 9px; right: 9px; --angle: -9deg; }
     .pb-tray { padding: 13px 14px; }   /* width of the outer metal frame */
     .pb-window {
         position: relative; overflow: hidden;   /* hides the strips until they come out */
@@ -605,7 +606,7 @@ function createDiv(height, width) {
         box-shadow: inset 0 0 1px rgba(0,0,0,.6), 0 1px 1px rgba(255,255,255,.7), 0 -1px 1px rgba(0,0,0,.5);
     }
     .pb-screw::after {     /* screw slot, angle set per screw above */
-        content: ""; position: absolute; left: 1.5px; right: 1.5px; top: 4.25px; height: 1.5px;
+        content: ""; position: absolute; left: 1px; right: 1px; top: 5px; height: 1.5px;
         background: #2a2a2a; box-shadow: 0 1px 0 rgba(255,255,255,.6); transform: rotate(var(--angle));
     }
     .pb-sign p {   /* embossed: lit from top left, shadow falling bottom right */
