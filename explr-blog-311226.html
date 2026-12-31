@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🫧⋆｡° "Pixel plunge pool" - 31.12.26" — Hazel A. vdW</title>
+    <link rel="icon" type="image/png" href="images/logo-icon-hazel.png">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="css/vendor.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Handjet:ELSH,wght@2,290&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        #header-nav { position: relative; overflow: visible; }
+        #site-logo {
+            position: absolute;
+            top: 50%; left: 1.2rem;
+            transform: translateY(-50%);
+            z-index: 100; line-height: 0;
+        }
+        #site-logo img { height: 5rem; width: auto; }
+        #header-nav .container-fluid { padding-left: 8rem; }
+        section.padding-medium { padding-top: 0.5rem !important; }
+        .badge { color: #1a0033 !important; }
+        .badge[style*="rgba(255,255,255,0.08)"] { color: rgba(255,255,255,0.85) !important; }
+
+        .text {
+         position: relative;
+        }
+        .text:link { text-decoration: none; }
+        .text::before {
+          content: " ";
+          display: block;
+          position: absolute;
+          inset: 0 0 0 0;
+          background: purple;
+          z-index: -1;
+          transform: scaleX(0);
+          transform-origin: bottom right;
+          transition: transform .5s ease;
+        }
+        .text:hover::before {
+           transform: scaleX(1);
+           transform-origin: bottom left;
+        }
+
+        .post-h { color:#111; font-size:1.8rem; margin:2.25rem 0 .75rem; }
+        .snip { margin:0 0 1rem; border:2px solid #808080; background:#0f0e10; }
+        .snip-bar { display:flex; justify-content:space-between; align-items:center; background:#c0c0c0; color:#000; padding:2px 8px; font-size:.85rem; }
+        .snip-copy { border:1px solid #0a0a0a; background:#dfdfdf; color:#000; padding:0 8px; }
+        .snip pre { margin:0; padding:.75rem; max-height:22rem; overflow:auto; }
+        .snip pre code { font:14px/1.5 ui-monospace, Menlo, Consolas, monospace; color:#f1e8ff; letter-spacing:0; }
+        .fold { margin:0 0 1rem; }
+        .fold summary { cursor:pointer; color:#60f; margin-bottom:.5rem; }
+    </style>
+</head>
+
+<script type="text/javascript">
+// <![CDATA[
+var colours=new Array("#a6f", "#60f", "#60f", "#a6f", "#ccc"); // colours for top, right, bottom and left borders and background of bubbles
+var bubbles=66; // maximum number of bubbles on screen
+var over_or_under="over"; // set to "over" for bubbles to always be on top, or "under" to allow them to float behind other objects
+
+/****************************
+* JavaScript Bubble Cursor  *
+*(c)2010-13 mf2fm web-design*
+*  http://www.mf2fm.com/rv  *
+* DON'T EDIT BELOW THIS BOX *
+****************************/
+var x=ox=400;
+var y=oy=300;
+var swide=800;
+var shigh=600;
+var sleft=sdown=0;
+var bubb=new Array();
+var bubbx=new Array();
+var bubby=new Array();
+var bubbs=new Array();
+var sploosh=false;
+
+function addLoadEvent(funky) {
+  var oldonload=window.onload;
+  if (typeof(oldonload)!='function') window.onload=funky;
+  else window.onload=function() {
+    if (oldonload) oldonload();
+    funky();
+  }
+}
+
+addLoadEvent(buble);
+
+function buble() { if (document.getElementById) {
+  var i, rats, div;
+  for (i=0; i<bubbles; i++) {
+    rats=createDiv("3px", "3px");
+    rats.style.visibility="hidden";
+	rats.style.zIndex=(over_or_under=="over")?"1001":"0";
+
+    div=createDiv("auto", "auto");
+    rats.appendChild(div);
+    div=div.style;
+    div.top="1px";
+    div.left="0px";
+    div.bottom="1px";
+    div.right="0px";
+    div.borderLeft="1px solid "+colours[3];
+    div.borderRight="1px solid "+colours[1];
+
+    div=createDiv("auto", "auto");
+    rats.appendChild(div);
+    div=div.style;
+    div.top="0px";
+    div.left="1px";
+    div.right="1px";
+    div.bottom="0px"
+    div.borderTop="1px solid "+colours[0];
+    div.borderBottom="1px solid "+colours[2];
+
+    div=createDiv("auto", "auto");
+    rats.appendChild(div);
+    div=div.style;
+    div.left="1px";
+    div.right="1px";
+    div.bottom="1px";
+    div.top="1px";
+    div.backgroundColor=colours[4];
+    if (navigator.appName=="Microsoft Internet Explorer") div.filter="alpha(opacity=50)";
+    else div.opacity=0.5;
+    document.body.appendChild(rats);
+    bubb[i]=rats.style;
+  }
+  set_scroll();
+  set_width();
+  bubble();
+}}
+
+function bubble() {
+  var c;
+  if (Math.abs(x-ox)>1 || Math.abs(y-oy)>1) {
+    ox=x;
+    oy=y;
+    for (c=0; c<bubbles; c++) if (!bubby[c]) {
+      bubb[c].left=(bubbx[c]=x)+"px";
+      bubb[c].top=(bubby[c]=y-3)+"px";
+      bubb[c].width="3px";
+      bubb[c].height="3px"
+      bubb[c].visibility="visible";
+      bubbs[c]=3;
+      break;
+    }
+  }
+  for (c=0; c<bubbles; c++) if (bubby[c]) update_bubb(c);
+  setTimeout("bubble()", 40);
+}
+
+document.onmousedown=splash;
+document.onmouseup=function(){clearTimeout(sploosh);};
+
+function splash() {
+  ox=-1;
+  oy=-1;
+  sploosh=setTimeout('splash()', 100);
+}
+
+function update_bubb(i) {
+  if (bubby[i]) {
+    bubby[i]-=bubbs[i]/2+i%2;
+    bubbx[i]+=(i%5-2)/5;
+    if (bubby[i]>sdown && bubbx[i]>sleft && bubbx[i]<sleft+swide+bubbs[i]) {
+	  if (Math.random()<bubbs[i]/shigh*2 && bubbs[i]++<8) {
+		bubb[i].width=bubbs[i]+"px";
+		bubb[i].height=bubbs[i]+"px";
+	  }
+      bubb[i].top=bubby[i]+"px";
+      bubb[i].left=bubbx[i]+"px";
+    }
+    else {
+      bubb[i].visibility="hidden";
+      bubby[i]=0;
+      return;
+    }
+  }
+}
+
+document.onmousemove=mouse;
+function mouse(e) {
+  if (e) {
+    y=e.pageY;
+    x=e.pageX;
+  }
+  else {
+    set_scroll();
+    y=event.y+sdown;
+    x=event.x+sleft;
+  }
+}
+
+window.onresize=set_width;
+function set_width() {
+  var sw_min=999999;
+  var sh_min=999999;
+  if (document.documentElement && document.documentElement.clientWidth) {
+    if (document.documentElement.clientWidth>0) sw_min=document.documentElement.clientWidth;
+    if (document.documentElement.clientHeight>0) sh_min=document.documentElement.clientHeight;
+  }
+  if (typeof(self.innerWidth)=='number' && self.innerWidth) {
+    if (self.innerWidth>0 && self.innerWidth<sw_min) sw_min=self.innerWidth;
+    if (self.innerHeight>0 && self.innerHeight<sh_min) sh_min=self.innerHeight;
+  }
+  if (document.body.clientWidth) {
+    if (document.body.clientWidth>0 && document.body.clientWidth<sw_min) sw_min=document.body.clientWidth;
+    if (document.body.clientHeight>0 && document.body.clientHeight<sh_min) sh_min=document.body.clientHeight;
+  }
+  if (sw_min==999999 || sh_min==999999) {
+    sw_min=800;
+    sh_min=600;
+  }
+  swide=sw_min;
+  shigh=sh_min;
+}
+
+window.onscroll=set_scroll;
+function set_scroll() {
+  if (typeof(self.pageYOffset)=='number') {
+    sdown=self.pageYOffset;
+    sleft=self.pageXOffset;
+  }
+  else if (document.body && (document.body.scrollTop || document.body.scrollLeft)) {
+    sdown=document.body.scrollTop;
+    sleft=document.body.scrollLeft;
+  }
+  else if (document.documentElement && (document.documentElement.scrollTop || document.documentElement.scrollLeft)) {
+    sleft=document.documentElement.scrollLeft;
+    sdown=document.documentElement.scrollTop;
+  }
+  else {
+    sdown=0;
+    sleft=0;
+  }
+}
+
+function createDiv(height, width) {
+  var div=document.createElement("div");
+  div.style.position="absolute";
+  div.style.height=height;
+  div.style.width=width;
+  div.style.overflow="hidden";
+  div.style.backgroundColor="transparent";
+  return (div);
+}
+// ]]>
+</script>
+                        
+
+<body style="position:relative;">
+    
+    <!-- Scrollable collage background — same layout/images as index.html -->
+    <div style="position:absolute;top:0;left:0;width:100%;min-height:250vh;z-index:0;pointer-events:none;">
+    <div style="position:absolute;top:3vh;left:2%;width:14%;opacity:0.15;transform:rotate(-5deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/neon-colour-shifted-flowers.png" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:3vh;left:72%;width:13%;opacity:0.15;transform:rotate(4deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/curled-bleeding-heart-strings.jpg" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:18vh;left:18%;width:16%;opacity:0.15;transform:rotate(6deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/colour-shifted-flower-stamen.jpg" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:12vh;left:58%;width:15%;opacity:0.15;transform:rotate(-3deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/neon-vines.jpg" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:40vh;left:5%;width:13%;opacity:0.15;transform:rotate(3deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/iridescent-material-scrunch.jpg" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:33vh;left:80%;width:14%;opacity:0.15;transform:rotate(-6deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/pink-gossamer-fabric.jpg" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:52vh;left:30%;width:15%;opacity:0.15;transform:rotate(5deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/mother-of-pearl-closeup.jpg" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:68vh;left:62%;width:13%;opacity:0.15;transform:rotate(2deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/loads-of-jellyfish.png" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:70vh;left:8%;width:14%;opacity:0.15;transform:rotate(-4deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/curly-whirly-orchid.jpg" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:87vh;left:22%;width:13%;opacity:0.15;transform:rotate(4deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/deep-purple-orchid-closeup.jpg" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:105vh;left:7%;width:15%;opacity:0.15;transform:rotate(-3deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/long-fish-strip.jpg" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:105vh;left:68%;width:14%;opacity:0.15;transform:rotate(-5deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/neon-blue-orchids.jpg" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:118vh;left:70%;width:16%;opacity:0.15;transform:rotate(4deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/soft-lilac-orchids.jpg" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:24vh;left:39%;width:14%;opacity:0.15;transform:rotate(3deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/white-star-orchid-string.jpg" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:29vh;left:65%;width:13.5%;opacity:0.15;transform:rotate(-4deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/red-yellow-orchids.jpg" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:45vh;left:50%;width:15%;opacity:0.15;transform:rotate(5deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/green-white-star-flower.jpg" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:78vh;left:42%;width:14.5%;opacity:0.15;transform:rotate(2deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/neon-transparent-orchids.jpg" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:112vh;left:25%;width:13.5%;opacity:0.15;transform:rotate(4deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/lilac-sparky-orchids.jpg" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:130vh;left:60%;width:15%;opacity:0.15;transform:rotate(3deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/long-fish-strip.png" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:145vh;left:15%;width:14%;opacity:0.15;transform:rotate(-4deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/neon-colour-shifted-flowers.png" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:150vh;left:75%;width:13%;opacity:0.15;transform:rotate(5deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/curly-whirly-orchid.jpg" alt="" style="width:100%;display:block;"></div>
+    <div style="position:absolute;top:160vh;left:45%;width:15%;opacity:0.15;transform:rotate(-3deg);pointer-events:none;border-radius:14px;overflow:hidden;"><img src="images/backgroundz/rainbow-water.jpg" alt="" style="width:100%;display:block;"></div>
+    </div>
+
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <symbol id="arrow-right" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </symbol>
+        <symbol id="github" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2" />
+        </symbol>
+        <symbol id="osf" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10s10-4.477 10-10S17.523 2 12 2m0 2a8 8 0 1 1 0 16A8 8 0 0 1 12 4m0 2a6 6 0 1 0 0 12A6 6 0 0 0 12 6m0 2a4 4 0 1 1 0 8a4 4 0 0 1 0-8m0 2a2 2 0 1 0 0 4a2 2 0 0 0 0-4" />
+        </symbol>
+        <symbol id="orcid" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12s12-5.372 12-12S18.628 0 12 0M8.573 7.362a.896.896 0 1 1 0 1.793a.896.896 0 0 1 0-1.793M7.677 10.23h1.79v6.323h-1.79zm3.398 0h4.67c4.356 0 4.356 6.323 0 6.323h-4.67zm1.791 1.627v3.07h2.656c2.387 0 2.387-3.07 0-3.07z" />
+        </symbol>
+        <symbol id="email" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5l-8-5V6l8 5l8-5v2z" />
+        </symbol>
+    </svg>
+
+    <div class="preloader text-white fs-6 text-uppercase overflow-hidden"></div>
+
+    <!-- Logo sits in its own bar, separate from nav -->
+    <nav id="header-nav" class="navbar navbar-expand-lg py-4" data-bs-theme="dark">
+        <a id="site-logo" href="index.html"><img src="images/logo-hazel.gif" alt="Hazel A. van der Walle logo"></a>
+        <div class="container-fluid padding-side">
+            <button class="navbar-toggler shadow-none ms-auto" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
+                aria-labelledby="offcanvasNavbarLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+                    <button type="button" class="btn-close text-reset shadow-none" data-bs-dismiss="offcanvas"
+                        aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav text-center align-items-center justify-content-end flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link  pe-lg-5" style="letter-spacing: 0.09em;" 
+                                href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link  pe-lg-5" style="letter-spacing: 0.09em; color: #fff !important;" 
+                                href="exploration.html"><radial-glow>Exploration</radial-glow></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link  pe-lg-5" style="letter-spacing: 0.09em;" 
+                            href="repositories.html">Repositories</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link  pe-lg-5" style="letter-spacing: 0.09em;" 
+                                href="research.html">Research</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link pe-lg-5" style="letter-spacing: 0.09em;"
+                                href="images/Hazel-A-vdW_Academic-CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-bold border-bottom border-2 border-primary" style="letter-spacing: 0.09em;"
+                                href="mailto:hazelaileen@proton.me">Get in touch</a>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="padding-medium">
+        <div class="container text-white">
+
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+
+                    <!-- Back link -->
+                    <a href="exploration.html" class="text-secondary small text d-inline-block mb-4" data-aos="fade-up" data-aos-duration="600">
+                        &larr; back to <em>Exploration</em>
+                    </a>
+
+                    <!-- Post header -->
+                    <div class="mb-4" data-aos="fade-up" data-aos-duration="800">
+                        <span class="badge bg-secondary mb-3">Blog</span>
+                        <span class="badge bg-primary mb-3">Digital play</span>
+                        <h1 class="display-5 fw-medium my-2">my Girl World has a *pixel plunge pool*</h1>
+                        <p class="text-secondary small mb-3" style="letter-spacing: 0.03em;">
+                            December 31, 2026 &middot; updates, art experiments, digital play
+                        </p>
+                    </div>
+
+                    <!-- ===================== RETRO win95 WINDOW ===================== -->
+                    <div class="win95">
+
+                        <!-- blue title bar -->
+                        <div class="win95-titlebar">
+                            <div class="win95-title">
+                                <span aria-hidden="true">🐠</span>
+                                <span>pixel-plunge-pool - blog-31Dec2026</span>
+                            </div>
+                            <div class="win95-controls" aria-hidden="true">
+                                <span class="win95-btn">_</span>
+                                <span class="win95-btn">□</span>
+                                <a class="win95-btn close" href="exploration.html" title="back to Exploration!">×</a>
+                            </div>
+                        </div>
+
+                        <!-- menu bar -->
+                        <div class="win95-menubar" aria-hidden="true">
+                            <span><u>Cu</u>riosity</span>
+                            <span><u>Cr</u>eativity</span>
+                            <span><u>U</u>pdates</span>
+                            <span><u>A</u>rt experiments</span>
+                            <span><u>D</u>igital play</span>
+                        </div>
+
+                        <!-- white canvas: title + body text -->
+                        <div class="win95-canvas">
+
+                            <div style="letter-spacing: 0.01em; line-height: 1.65;">
+<p>
+    Happy last day of 2026! 
+    <br>—> before the year swims off, I wanted to gather up AND SHARE all the wee 
+    animations and bits of customisation I have added to this website since starting it. 
+    <br>Some I made, some I found and messed around with (until I understood what the code does... it's a process girlies!). 
+    <br>Where there is code, you are very welcome to take it and make it yours! Indulge & enjoy ;)</p>
+
+    <h2 class="post-h">MAKING GIFS</h2>
+<p>
+    I have had such fun making goofy gifs for this site. 
+    A moving thing makes a page feel a wee bit more alive and lived in. Cute. 
+    <br>I make mine in Canva: I take the moving or video parts and export them 
+    as <code>.gif</code> files. 
+    That is how both versions of my logo and the jellies came to be.
+</p>
+<div class="d-flex flex-wrap justify-content-center align-items-center gap-3 my-3">
+    <img src="images/logo-hazel.gif" alt="My animated logo" class="img-fluid rounded-3" style="max-width:260px;">
+    <img src="images/logo-icon-hazel.gif" alt="My animated logo, icon version!" class="img-fluid rounded-3" style="max-width:200px;">
+    <img src="images/gifz/popup-jellies.gif" alt="Omaha jellyfish" class="img-fluid rounded-3" style="max-width:260px;">
+</div>
+<p>
+    Most of the other gifs are wee snippets of my life/travels, tucked into my 
+    <a href="exploration.html">Exploration</a> pages, making my musings come to life, 
+    from my screen to yours:
+</p>
+<div class="d-flex flex-wrap justify-content-center align-items-center gap-3 my-3">
+    <img src="images/explr/dated-imgz/2022-12-17-train.gif" alt="From a train, December 2022" class="img-fluid rounded-3" style="max-width:220px;">
+    <img src="images/explr/dated-imgz/2023-02-13-london.gif" alt="London, February 2023" class="img-fluid rounded-3" style="max-width:220px;">
+    <img src="images/explr/dated-imgz/2023-08-25-pentland.gif" alt="The Pentlands, August 2023" class="img-fluid rounded-3" style="max-width:220px;">
+    <img src="images/explr/dated-imgz/2023-09-17-linlithgow.gif" alt="Linlithgow, September 2023" class="img-fluid rounded-3" style="max-width:220px;">
+    <img src="images/explr/dated-imgz/2024-19-12-3sisters.gif" alt="The Three Sisters, Dec`ember 2024" class="img-fluid rounded-3" style="max-width:220px;">
+    <img src="images/explr/dated-imgz/2025-07-30-seals.gif" alt="Seals, July 2025" class="img-fluid rounded-3" style="max-width:220px;">
+</div>
+<p>
+    The rest of the gifs on my <a href="index.html">home page</a> come from 
+    BLINKIES websites! The kind that were popular in the MySpace days! Super silly, very fun :)</p>
+
+<div class="text-center my-3">
+    <img src="images/gifz/hooked-on-blinkies.gif" alt="Hooked on blinkies" class="img-fluid" style="max-width:500px;">
+    <img src="images/gifz/fishie-stamp.gif" alt="Fishie stamp" class="img-fluid" style="max-width:500px;">
+    <img src="images/gifz/believe-in-jellyfish.gif" alt="Believe in jellyfish" class="img-fluid" style="max-width:500px;">
+</div>
+
+<h2 class="post-h">CHOOSING FONTS</h2>
+<p>
+    Exploring what fonts best suited me and the space I was trying to curate on my 
+    part of the internet turned out to be a delightful question to play with. 
+    Here is where I landed (all on <a href="https://fonts.google.com/?preview.text=Hazel%20sent%20me%20here!%20Now%20I%27m%20browsing%20fonts%3F%20Eh,%20such%20is%20life%20on%20the%20internet...&lang=en_Latn&preview.size=26&preview.layout=grid" target="_blank" rel="noopener noreferrer">
+        Google Fonts</a>):
+    </p>
+<ul>
+<li><span style="font-family:'VT323',monospace;">
+    "VT323"</span> <em>for headings:</em> chunky, pixelly, old-computer joy.</li>
+<li><span style="font-family:'Handjet',monospace;">
+    <b>"Handjet"</b></span> <em>for body text:</em> still pixelly, but light enough to read in paragraphs.</li>
+<li><span style="font-family:'Mea Culpa',cursive;font-size:0.9em;">
+    "Mea Culpa"</span> <em>for the photobooth sign:</em> swirly and a bit dramatic.</li>
+</ul>
+<div class="snip"><div class="snip-bar">
+    <span>HTML<head></span>
+        <button type="button" class="snip-copy">copy</button></div>
+        <pre><code>&lt;link href=&quot;https://fonts.googleapis.com/css2?family=VT323&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Handjet:ELSH,wght@2,290&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;</code></pre></div>
+<div class="snip"><div class="snip-bar">
+    <span>CSS</span>
+    <button type="button" class="snip-copy">copy</button></div>
+    <pre><code>:root {
+  --heading-font: &quot;VT323&quot;, monospace;
+  --body-font: &quot;Handjet&quot;, monospace;
+}</code></pre></div>
+
+<h2 class="post-h">NEOCITIES, MY BELOVED!!</h2>
+<p>Being in the right generation to witness the second coming of the indie web has 
+    been SUCH a blessing. Give it a search and you should see why. 
+    So many people on <a href="https://neocities.org" target="_blank" rel="noopener noreferrer">Neocities</a> 
+    are building odd, personal pages and openly sharing their code. YIPPEE! 
+    <br>My favourite treasure chest is <a href="https://scripted.neocities.org/menu" target="_blank" rel="noopener noreferrer">scripted resources</a>, 
+    which is where I found the next few things. (Where would I be without you?😭)</p>
+
+<h3 class="post-h">#1 the bubble cursor!!</h3>
+<p>
+    The purple bubbles trailing your mouse right now! <em>(PLEASE check this out on a 
+    computer or laptop with a cursor if you aren't already, I promise it makes this site 
+    even more magical ;* )</em>
+    <br>You can grab it from <a href="https://scripted.neocities.org/cursor-bg/bubblecursor.html" target="_blank" rel="noopener noreferrer">the Bubble Cursor page on scripted</a>. 
+    The script itself is by mf2fm web-design (<a href="https://www.mf2fm.com/rv/dhtmlbubblecursor.php" target="_blank" rel="noopener noreferrer">original here</a>), 
+    so please keep the credit comment at the top. 
+    <br>To edit them (e.g., make them a different colour), change these line:</p>
+<div class="snip"><div class="snip-bar"><span>JavaScript</span><button type="button" class="snip-copy">copy</button></div><pre><code>var colours=new Array(&quot;#a6f&quot;, &quot;#60f&quot;, &quot;#60f&quot;, &quot;#a6f&quot;, &quot;#ccc&quot;); // colours for top, right, bottom and left borders and background of bubbles
+var bubbles=66; // maximum number of bubbles on screen</code></pre></div>
+
+<h3 class="post-h">#2 text hover effects</h3>
+<p>
+    Both of these come from the Text Hover section of <a href="https://scripted.neocities.org/text" target="_blank" rel="noopener noreferrer">scripted’s text page</a>.
+</p>
+<p>
+    <strong>The nav bar</strong> is based on “Background Color” --> 
+    hover over a link up top and see purple pour in from above (glorious).</p>
+<div class="snip"><div class="snip-bar"><span>CSS</span><button type="button" class="snip-copy">copy</button></div><pre><code>.navbar-nav .nav-link {
+  color: var(--white-color);
+  display: inline-block;
+  box-shadow: inset 0 0 0 0 #FFABD9;
+  transition: box-shadow ease 0.5s, color ease 0.5s;
+}
+
+.navbar-nav .nav-link:hover {
+  box-shadow: inset 0 50px 0 0 purple;
+  color: white;
+}</code></pre></div>
+<p><strong>“back to <em>Exploration</em>”</strong> is “Background Sideways”, 
+    with the colour swapped to purple (of course). 
+    The fill sweeps in from the left and slips out to the right. 
+    Add <code>class="text"</code> to a link:</p>
+<div class="snip"><div class="snip-bar"><span>CSS</span><button type="button" class="snip-copy">copy</button></div><pre><code>.text {
+ position: relative;
+}
+.text:link { text-decoration: none; }
+.text::before {
+  content: &quot; &quot;;
+  display: block;
+  position: absolute;
+  inset: 0 0 0 0;
+  background: purple;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: bottom right;
+  transition: transform .5s ease;
+}
+.text:hover::before {
+   transform: scaleX(1);
+   transform-origin: bottom left;
+}</code></pre></div>
+
+<h3 class="post-h">#3 glowing text highlight</h3>
+<p>
+    A wee bonus: the soft glow behind “Exploration” in the menu. 
+    Not interactive but ALSO from Neocities!
+    Wrap a word in <code>&lt;radial-glow&gt;</code> and add:</p>
+<div class="snip"><div class="snip-bar"><span>CSS</span><button type="button" class="snip-copy">copy</button></div><pre><code>radial-glow {
+  background-color: transparent;
+  background-image: radial-gradient(purple 30%, transparent 70%);
+}</code></pre></div>
+
+
+<h2 class="post-h">RETRO WINDOW</h2>
+<p>
+    You are reading this text inside a retro window! I wanted my text to sit in 
+    something that felt like an old Windows 95 / MS Paint window. 
+    It is all CSS: the raised and sunken edges are just layers of 
+    <code>inset box-shadow</code>, light on one side and dark on the other. 
+    Paste the CSS into your stylesheet, then the HTML wherever you want a window. 
+    —> the window is responsive and will shrink down to fit smaller screens.
+</p>
+<div class="snip"><div class="snip-bar"><span>CSS</span><button type="button" class="snip-copy">copy</button></div><pre><code>/* =======================================
+RETRO WINDOW (Windows 95 / MS Paint style)
+======================================= */
+        .win95 {
+            --win-grey: #c0c0c0;
+            --win-navy: #000080;
+            --win-dark: #0a0a0a;
+            --win-shadow: #808080;
+            --win-light: #dfdfdf;
+            --win-white: #ffffff;
+
+            position: relative;
+            z-index: 1;                   /* sits above collage */
+            background: var(--win-grey);
+            color: #000;
+            padding: 3px;
+            /* raised 3D bevel */
+            box-shadow:
+                inset -1px -1px var(--win-dark),
+                inset  1px  1px var(--win-light),
+                inset -2px -2px var(--win-shadow),
+                inset  2px  2px var(--win-white);
+        }
+
+        /* blue title bar */
+        .win95-titlebar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: var(--win-navy);
+            color: #fff;
+            padding: 3px 3px 3px 6px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            user-select: none;
+        }
+        .win95-title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .win95-controls { display: flex; gap: 2px; flex-shrink: 0; }
+        .win95-btn {
+            width: 22px; height: 20px;
+            display: grid; place-items: center;
+            background: var(--win-grey);
+            color: #000 !important;
+            font-weight: bold;
+            font-size: 13px;
+            line-height: 1;
+            text-decoration: none;
+            box-shadow:
+                inset -1px -1px var(--win-dark),
+                inset  1px  1px var(--win-white),
+                inset -2px -2px var(--win-shadow),
+                inset  2px  2px var(--win-light);
+        }
+        .win95-btn:active {
+            box-shadow:
+                inset  1px  1px var(--win-dark),
+                inset -1px -1px var(--win-white),
+                inset  2px  2px var(--win-shadow),
+                inset -2px -2px var(--win-light);
+        }
+        .win95-btn.close { margin-left: 2px; }
+
+        /* File / Edit / View menu row */
+        .win95-menubar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px 1rem;
+            padding: 3px 6px;
+            font-size: 0.9rem;
+            user-select: none;
+        }
+        .win95-menubar span { padding: 0 4px; cursor: default; }
+        .win95-menubar span:hover { background: var(--win-navy); color: #fff; }
+
+        /* white &quot;canvas&quot; with sunken grey border — text box */
+        .win95-canvas {
+            background: #fff;
+            color: #111;
+            margin: 2px;
+            padding: 1.75rem 2.25rem;
+            box-shadow:
+                inset -1px -1px var(--win-white),
+                inset  1px  1px var(--win-shadow),
+                inset -2px -2px var(--win-light),
+                inset  2px  2px var(--win-dark);
+        }
+        .win95-canvas .text-secondary { color: #555 !important; }
+        .win95-canvas a { color: #60f; }
+
+        /* bottom status bar */
+        .win95-statusbar {
+            display: flex;
+            gap: 3px;
+            margin-top: 3px;
+            font-size: 0.85rem;
+        }
+        .win95-statusbar &gt; div {
+            padding: 2px 8px;
+            box-shadow: inset -1px -1px var(--win-white), inset 1px 1px var(--win-shadow);
+        }
+        .win95-statusbar &gt; div:first-child { flex: 1; }
+
+        @media (max-width: 576px) {
+            .win95-canvas { padding: 1.25rem 1rem; }
+        }
+/* =======================================
+~ end win95 styling ~ :)
+======================================= */     </code></pre></div>
+</details>
+<div class="snip"><div class="snip-bar"><span>HTML</span><button type="button" class="snip-copy">copy</button></div><pre><code>&lt;div class=&quot;win95&quot;&gt;
+  &lt;div class=&quot;win95-titlebar&quot;&gt;
+    &lt;div class=&quot;win95-title&quot;&gt;
+      &lt;span aria-hidden=&quot;true&quot;&gt;🐠&lt;/span&gt;
+      &lt;span&gt;my-window-title&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;win95-controls&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;span class=&quot;win95-btn&quot;&gt;_&lt;/span&gt;
+      &lt;span class=&quot;win95-btn&quot;&gt;□&lt;/span&gt;
+      &lt;a class=&quot;win95-btn close&quot; href=&quot;index.html&quot;&gt;×&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;win95-menubar&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;span&gt;&lt;u&gt;F&lt;/u&gt;ile&lt;/span&gt;
+    &lt;span&gt;&lt;u&gt;E&lt;/u&gt;dit&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;win95-canvas&quot;&gt;
+    &lt;p&gt;Your words go here!&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;win95-statusbar&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;div&gt;A wee status message.&lt;/div&gt;
+    &lt;div&gt;31.12.26&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+</details>
+
+
+<h2 class="post-h">MY PHOTOBOOTH (NEWEST EDITION!)</h2>
+<p>
+    My most recent addition, over on the <a href="index.html#photobooth">home page</a> :) 
+    <br>Scroll down and two photo strips print out of a metal booth, with a kiss 
+    at the end. Here is how it came together.
+</p>
+<p>
+    <strong>{1} <u>Metal texturing.</u></strong> 
+    I started on <a href="https://www.cosmos.so" target="_blank" rel="noopener noreferrer">Cosmos.so</a>, 
+    looking for a polished metal texture. One texture covers every metal part, 
+    with a see-through tint layered on top to make each piece lighter or darker:
+</p>
+<div class="snip"><div class="snip-bar"><span>CSS</span><button type="button" class="snip-copy">copy</button></div><pre><code>.pb-sign, .pb-tray, .pb-window, .pb-bar, .pb-screw {
+    border: 0;
+    background-color: #999;
+    background-image: var(--tint), url(&quot;images/photobooth/polished-metal.jpg&quot;);
+    background-size: cover;
+}
+.pb-sign {   /* brightened so the lettering stays readable */
+    --tint: linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4));
+    background-position: center 85%;
+}
+.pb-tray { --tint: linear-gradient(rgba(255,255,255,.08), rgba(0,0,0,.08)); background-position: center; }
+.pb-window { --tint: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)); background-position: center 60%; }   /* darker = recessed */
+.pb-bar { --tint: linear-gradient(rgba(255,255,255,.2), rgba(255,255,255,.2)); background-position: top; }</code></pre></div>
+<p>
+    <strong>{2} <u>Making it 3D.</u></strong> 
+    A bright inset shadow on the top left, a dark one on the bottom right and a 
+    drop shadow underneath make flat boxes look raised. The window gets an inner 
+    shadow on top of the strips, so they look like they are coming out from inside. 
+    The screws are little circles with a slot each, turned at different angles.
+</p>
+<div class="snip"><div class="snip-bar"><span>CSS</span><button type="button" class="snip-copy">copy</button></div><pre><code>.pb-sign, .pb-tray {   /* raised bevel */
+    box-shadow: inset 2px 2px 2px rgba(255,255,255,.85), inset -2px -2px 3px rgba(0,0,0,.55), 0 8px 20px rgba(0,0,0,.5);
+}
+.pb-window::after {    /* inner shadow that sits over the strips as they emerge */
+    content: &quot;&quot;; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+    box-shadow: inset 0 5px 10px rgba(0,0,0,.7), inset 0 -1px 2px rgba(255,255,255,.5);
+}
+.pb-bar { box-shadow: inset 1px 1px 1px rgba(255,255,255,.9), inset -1px -1px 2px rgba(0,0,0,.5), 0 2px 5px rgba(0,0,0,.45); }
+.pb-bar-v { box-shadow: inset 1px 0 1px rgba(255,255,255,.9), inset -1px 0 2px rgba(0,0,0,.5), 2px 0 5px rgba(0,0,0,.35); }
+.pb-screw {
+    --tint: radial-gradient(circle at 35% 30%, rgba(255,255,255,.85), rgba(0,0,0,.4));
+    box-shadow: inset 0 0 1px rgba(0,0,0,.6), 0 1px 1px rgba(255,255,255,.7), 0 -1px 1px rgba(0,0,0,.5);
+}
+.pb-screw::after {     /* screw slot, angle set per screw above */
+    content: &quot;&quot;; position: absolute; left: 1px; right: 1px; top: 5px; height: 1.5px;
+    background: #2a2a2a; box-shadow: 0 1px 0 rgba(255,255,255,.6); transform: rotate(var(--angle));
+}</code></pre></div>
+<p>
+    <strong>{3} <u>The letter embossing.</u></strong> 
+    Grey letters, a white edge up and to the left, a dark edge down and to the right. 
+    That is the whole trick (a cheeky trick of the eye, really). The text is a bit 
+    smaller than the sign, so it looks inset:
+</p>
+<div class="snip"><div class="snip-bar"><span>CSS</span><button type="button" class="snip-copy">copy</button></div><pre><code>.pb-sign p {   /* embossed: lit from top left, shadow falling bottom right */
+    color: #8c8c8c;
+    text-shadow: -1px -1px 0 #fff, 1px 1px 0 #3a3a3a, 2px 2px 3px rgba(0,0,0,.55);
+}</code></pre></div>
+<p>
+    <strong>{4} <u>The print-on-scroll animation.</u></strong> 
+    The section is very tall (230vh) and the booth is “sticky”, so it stays put while 
+    you scroll. A bit of JavaScript turns how far you have scrolled into how far each 
+    strip has come out, with the second one following the first and a wee tilt on each.
+</p>
+<div class="snip"><div class="snip-bar"><span>JavaScript</span><button type="button" class="snip-copy">copy</button></div><pre><code>function clamp(n) { return Math.min(1, Math.max(0, n)); }
+
+function update() {
+    var distance = booth.offsetHeight - window.innerHeight;
+    var p = clamp(-booth.getBoundingClientRect().top / distance);   // 0 to 1 through the section
+    kiss.classList.toggle(&#x27;is-popping&#x27;, p &gt; 0.7);   // pop the kiss when the strips are almost fully out
+
+    strips.forEach(function (strip, i) {
+        var out = clamp((p - i * 0.15) / 0.75);                      // second strip follows the first
+        var y = -(1 - out) * (strip.offsetHeight + 80);             // starts fully hidden above
+        var tilt = (i ? 1.2 : -1.5) * out;
+        strip.style.transform = &#x27;translateY(&#x27; + y + &#x27;px) rotate(&#x27; + tilt + &#x27;deg)&#x27;;
+    });
+}
+
+window.addEventListener(&#x27;scroll&#x27;, update, { passive: true });
+window.addEventListener(&#x27;resize&#x27;, update);
+update();</code></pre></div>
+<p>
+    <strong>{5} <u>And a kiss! 💋</u></strong> 
+    Once you are more than 70% of the way through the scroll, a class gets added 
+    and the emoji pops in, wobbles, then grows and fades away. 
+    (Trying to emulate that cartoon kiss animation!)
+</p>
+<div class="snip"><div class="snip-bar"><span>CSS</span><button type="button" class="snip-copy">copy</button></div><pre><code>.pb-kiss {
+    position: absolute; top: 50%; left: calc(50% + 165px);
+    z-index: 4; font-size: clamp(3rem, 8vw, 6rem); line-height: 1;
+    opacity: 0; pointer-events: none; transform: scale(0);
+}
+.pb-kiss.is-popping { animation: pb-kiss-pop 770ms ease-out both; }
+@keyframes pb-kiss-pop {
+    0% { opacity: 0; transform: scale(0) rotate(-25deg); }
+    20% { opacity: 1; transform: scale(1.4) rotate(10deg); }
+    29% { transform: scale(.82) rotate(-7deg); }
+    39% { transform: scale(1.12) rotate(4deg); }
+    49% { opacity: 1; transform: scale(1) rotate(0); }
+    100% { opacity: 0; transform: scale(4) rotate(12deg); }
+}
+@media (max-width: 600px) {
+    .pb-kiss { left: auto; right: 5vw; }
+}</code></pre></div>
+<p>
+    *ACCESSIBILITY NOTE*: 
+    If someone has asked their device to reduce motion, the scrolling animation and 
+    kiss are switched off and the strips simply sit there. No big shakes :)
+</p>
+<p>
+    I'll plop the whole code snippet below. Swap in your own texture and photo 
+    strips. Note that my strip width is set to a fifth of its height, so adjust that if 
+    yours are shaped differently.
+</p>
+<details class="fold"><summary>the full photobooth code</summary>
+<div class="snip"><div class="snip-bar"><span>HTML + CSS + JavaScript</span><button type="button" class="snip-copy">copy</button></div><pre><code>&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Mea+Culpa&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+    #photobooth { position: relative; z-index: 1; height: 230vh; }   /* taller = slower printing */
+    .pb-pin {
+        position: sticky; top: 0; height: 100vh; height: 100svh;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    }
+    .pb-kiss {
+        position: absolute; top: 50%; left: calc(50% + 165px);
+        z-index: 4; font-size: clamp(3rem, 8vw, 6rem); line-height: 1;
+        opacity: 0; pointer-events: none; transform: scale(0);
+    }
+    .pb-kiss.is-popping { animation: pb-kiss-pop 770ms ease-out both; }
+    @keyframes pb-kiss-pop {
+        0% { opacity: 0; transform: scale(0) rotate(-25deg); }
+        20% { opacity: 1; transform: scale(1.4) rotate(10deg); }
+        29% { transform: scale(.82) rotate(-7deg); }
+        39% { transform: scale(1.12) rotate(4deg); }
+        49% { opacity: 1; transform: scale(1) rotate(0); }
+        100% { opacity: 0; transform: scale(4) rotate(12deg); }
+    }
+    @media (max-width: 600px) {
+        .pb-kiss { left: auto; right: 5vw; }
+    }
+    .pb-machine {
+        --strip-h: max(240px, min(500px, calc(100vh - 270px)));
+        --strip-w: calc(var(--strip-h) * 0.2);
+        display: flex; flex-direction: column; align-items: center; gap: 16px;
+    }
+    .pb-sign, .pb-tray, .pb-window {
+        background: #f6f6f6; border: 4px solid #0a0a0a;
+        border-radius: 5px 8px 4px 7px / 7px 4px 8px 5px;   /* slightly wonky, hand-drawn */
+    }
+    .pb-sign {
+        position: relative; width: 210px; padding: 18px 26px; text-align: center;
+        font: 400 3rem/.8 &#x27;Mea Culpa&#x27;, sans-serif; letter-spacing: .08em;
+    }
+    .pb-sign p { margin: 0; color: inherit; }
+    .pb-screw { position: absolute; width: 13px; height: 13px; border-radius: 50%; }
+    .pb-screw:nth-child(1) { top: 9px; left: 9px; --angle: 18deg; }
+    .pb-screw:nth-child(2) { top: 9px; right: 9px; --angle: -52deg; }
+    .pb-screw:nth-child(3) { bottom: 9px; left: 9px; --angle: 79deg; }
+    .pb-screw:nth-child(4) { bottom: 9px; right: 9px; --angle: -9deg; }
+    .pb-tray { padding: 13px 14px; }   /* width of the outer metal frame */
+    .pb-window {
+        position: relative; overflow: hidden;   /* hides the strips until they come out */
+        width: calc(var(--strip-w) * 2 + 54px); height: calc(var(--strip-h) + 80px);
+    }
+    .pb-strip {
+        position: absolute; top: 64px; height: var(--strip-h); width: var(--strip-w);
+        box-shadow: 0 3px 10px rgba(0,0,0,.35); will-change: transform;
+    }
+    .pb-strip-1 { left: 10px; }
+    .pb-strip-2 { right: 10px; }
+    .pb-bar { position: absolute; background: #929292; border: 3px solid #0a0a0a; z-index: 2; }
+    .pb-bar-h { top: 42px; left: -4px; right: -4px; height: 15px; }
+    .pb-bar-v { top: 54px; bottom: -4px; left: calc(50% - 7px); width: 14px; border-top: 0; }
+
+    /* ---- polished metal finish ---- */
+    .pb-sign, .pb-tray, .pb-window, .pb-bar, .pb-screw {
+        border: 0;
+        background-color: #999;
+        background-image: var(--tint), url(&quot;images/photobooth/polished-metal.jpg&quot;);
+        background-size: cover;
+    }
+    .pb-sign {   /* brightened so the lettering stays readable */
+        --tint: linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4));
+        background-position: center 85%;
+    }
+    .pb-tray { --tint: linear-gradient(rgba(255,255,255,.08), rgba(0,0,0,.08)); background-position: center; }
+    .pb-window { --tint: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)); background-position: center 60%; }   /* darker = recessed */
+    .pb-bar { --tint: linear-gradient(rgba(255,255,255,.2), rgba(255,255,255,.2)); background-position: top; }
+    .pb-sign, .pb-tray {   /* raised bevel */
+        box-shadow: inset 2px 2px 2px rgba(255,255,255,.85), inset -2px -2px 3px rgba(0,0,0,.55), 0 8px 20px rgba(0,0,0,.5);
+    }
+    .pb-window::after {    /* inner shadow that sits over the strips as they emerge */
+        content: &quot;&quot;; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+        box-shadow: inset 0 5px 10px rgba(0,0,0,.7), inset 0 -1px 2px rgba(255,255,255,.5);
+    }
+    .pb-bar { box-shadow: inset 1px 1px 1px rgba(255,255,255,.9), inset -1px -1px 2px rgba(0,0,0,.5), 0 2px 5px rgba(0,0,0,.45); }
+    .pb-bar-v { box-shadow: inset 1px 0 1px rgba(255,255,255,.9), inset -1px 0 2px rgba(0,0,0,.5), 2px 0 5px rgba(0,0,0,.35); }
+    .pb-screw {
+        --tint: radial-gradient(circle at 35% 30%, rgba(255,255,255,.85), rgba(0,0,0,.4));
+        box-shadow: inset 0 0 1px rgba(0,0,0,.6), 0 1px 1px rgba(255,255,255,.7), 0 -1px 1px rgba(0,0,0,.5);
+    }
+    .pb-screw::after {     /* screw slot, angle set per screw above */
+        content: &quot;&quot;; position: absolute; left: 1px; right: 1px; top: 5px; height: 1.5px;
+        background: #2a2a2a; box-shadow: 0 1px 0 rgba(255,255,255,.6); transform: rotate(var(--angle));
+    }
+    .pb-sign p {   /* embossed: lit from top left, shadow falling bottom right */
+        color: #8c8c8c;
+        text-shadow: -1px -1px 0 #fff, 1px 1px 0 #3a3a3a, 2px 2px 3px rgba(0,0,0,.55);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #photobooth { height: auto; }
+        .pb-pin { position: static; height: auto; padding: 2rem 0; }
+    }
+&lt;/style&gt;
+
+&lt;section id=&quot;photobooth&quot; aria-label=&quot;Photobooth&quot;&gt;
+    &lt;div class=&quot;pb-pin&quot;&gt;
+        &lt;span class=&quot;pb-kiss&quot; aria-hidden=&quot;true&quot;&gt;💋&lt;/span&gt;
+        &lt;div class=&quot;pb-machine&quot;&gt;
+            &lt;div class=&quot;pb-sign&quot;&gt;
+                &lt;span class=&quot;pb-screw&quot;&gt;&lt;/span&gt;&lt;span class=&quot;pb-screw&quot;&gt;&lt;/span&gt;
+                &lt;span class=&quot;pb-screw&quot;&gt;&lt;/span&gt;&lt;span class=&quot;pb-screw&quot;&gt;&lt;/span&gt;
+                &lt;p&gt;Photos&lt;br&gt;delivered&lt;br&gt;here&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;pb-tray&quot;&gt;
+                &lt;div class=&quot;pb-window&quot;&gt;
+                    &lt;img class=&quot;pb-strip pb-strip-1&quot; src=&quot;images/photobooth/bwstrip1-hazelvanderwalle.jpeg&quot; alt=&quot;Photobooth strip of Hazel pulling faces and making peace signs&quot;&gt;
+                    &lt;img class=&quot;pb-strip pb-strip-2&quot; src=&quot;images/photobooth/bwstrip2-hazelvanderwalle.jpeg&quot; alt=&quot;Photobooth strip of Hazel blowing a kiss and grinning&quot;&gt;
+                    &lt;div class=&quot;pb-bar pb-bar-h&quot;&gt;&lt;/div&gt;
+                    &lt;div class=&quot;pb-bar pb-bar-v&quot;&gt;&lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;script&gt;
+(function () {
+    var booth = document.getElementById(&#x27;photobooth&#x27;);
+    var strips = booth.querySelectorAll(&#x27;.pb-strip&#x27;);
+    var kiss = booth.querySelector(&#x27;.pb-kiss&#x27;);
+    if (window.matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches) return;
+
+    function clamp(n) { return Math.min(1, Math.max(0, n)); }
+
+    function update() {
+        var distance = booth.offsetHeight - window.innerHeight;
+        var p = clamp(-booth.getBoundingClientRect().top / distance);   // 0 to 1 through the section
+        kiss.classList.toggle(&#x27;is-popping&#x27;, p &gt; 0.7);   // pop the kiss when the strips are almost fully out
+
+        strips.forEach(function (strip, i) {
+            var out = clamp((p - i * 0.15) / 0.75);                      // second strip follows the first
+            var y = -(1 - out) * (strip.offsetHeight + 80);             // starts fully hidden above
+            var tilt = (i ? 1.2 : -1.5) * out;
+            strip.style.transform = &#x27;translateY(&#x27; + y + &#x27;px) rotate(&#x27; + tilt + &#x27;deg)&#x27;;
+        });
+    }
+
+    window.addEventListener(&#x27;scroll&#x27;, update, { passive: true });
+    window.addEventListener(&#x27;resize&#x27;, update);
+    update();
+})();
+&lt;/script&gt;</code></pre></div>
+</details>
+
+
+<h2 class="post-h"><em>and with that, I bid you adieu!</em> <br>until next year, my lovelies :)</h2>
+<p>
+    To leave you with a wee nugget of encouragement: 
+    I knew <em>none</em> of how this worked before I started. In fact, I had zero 
+    CSS or JavaScript knowledge of skills when I started this site. A lot of trial, 
+    MANY errors (so much broken code, y'all, seriously womp womp), a lot of reading 
+    and watching tutorials later, and now I have a site that I am proud of! :)
+    </p> 
+    <p>I found a snippet, poked it, broke it, and would at least try to do the most 
+        simple edit possible like changing the colour to purple — you've got to start 
+        somewhere, and I at least want to make it look cool on the way! 
+    <br>If you have been wanting a corner of the internet of your own, this is your 
+    NUDGE. TRY IT!</p>
+    <p>
+        I thank my lucky stars for the internet and the ⭐️people who share their
+        knowledge freely.⭐️ What a cool community to be a part of. 
+        <em>I hope to be one of those people to someone else!</em>
+    </p> 
+    <p>
+        <link href="https://fonts.googleapis.com/css2?family=Jacquard+12&display=swap" rel="stylesheet">
+        <span style="font-family:'Jacquard 12',cursive;font-size:1.4em;">
+            my Girl World has a <radial-glow style="background-color: transparent; background-image: radial-gradient(#80e8ef 30%, transparent 70%);">pixel plunge pool</radial-glow>. What does yours have?</span>
+    </p>
+    <div class="snip"><div class="snip-bar"><span>HTML</span><button type="button" class="snip-copy">copy</button></div>
+    <pre><code>&lt;link href="https://fonts.googleapis.com/css2?family=Jacquard+12&amp;display=swap" rel="stylesheet"&gt;
+
+&lt;span style="font-family:'Jacquard 12',cursive;font-size:1.4em;"&gt;
+my Girl World has a &lt;radial-glow style="background-color: transparent; background-image: radial-gradient(#80e8ef 30%, transparent 70%);"&gt;pixel plunge pool&lt;/radial-glow&gt;. What does yours have?&lt;/span&gt;</code></pre></div>
+
+    <p>
+        P.S. if you use any of these, please show me! 
+        I would love to see what ideas you catch 🎣</p>
+<p>
+    Happy new year, and happy fishing <3
+</p>
+</div>
+                        </div>
+
+                        <!-- status bar -->
+                        <div class="win95-statusbar" aria-hidden="true">
+                            <div>Explore Creatively & Experiment Curiously.</div>
+                            <div>31.12.26</div>
+                        </div>
+                    </div>
+                    <!-- =================== END RETRO win95 WINDOW =================== -->
+
+                    <a href="exploration.html" class="text-secondary small text d-inline-block mt-4" data-aos="fade-up" data-aos-duration="600">
+                        &larr; back to <em>Exploration</em>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Fixed side socials -->
+    <section id="socials" class="position-fixed bottom-0 start-0 ms-5 mb-5">
+        <ul class="d-none d-lg-block list-unstyled justify-content-center">
+            <li><a class="nav-link mb-3" href="https://github.com/HazelvdW" target="_blank" title="GitHub">
+                    <svg class="social-icon" width="24" height="24"><use xlink:href="#github"></use></svg></a></li>
+            <li><a class="nav-link mb-3" href="https://orcid.org/0009-0003-1029-9683" target="_blank" title="ORCID">
+                    <svg class="social-icon" width="24" height="24"><use xlink:href="#orcid"></use></svg></a></li>
+            <li><a class="nav-link mb-3" href="mailto:hazelaileen@proton.me" title="Email">
+                    <svg class="social-icon" width="24" height="24"><use xlink:href="#email"></use></svg></a></li>
+        </ul>
+    </section>
+
+    <script src="js/jquery-1.11.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.7/dist/iconify-icon.min.js"></script>
+    <script src="js/plugins.js"></script>
+    <script src="js/script.js"></script>
+<script>
+    document.querySelectorAll('.snip-copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var text = btn.closest('.snip').querySelector('code').textContent;
+            navigator.clipboard.writeText(text).then(function () {
+                btn.textContent = 'copied!';
+                setTimeout(function () { btn.textContent = 'copy'; }, 1500);
+            }, function () { btn.textContent = 'select + copy'; });
+        });
+    });
+    </script>
+</body>
+
+</html>
