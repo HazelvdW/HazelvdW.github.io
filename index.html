@@ -537,12 +537,29 @@ function createDiv(height, width) {
 
 
 <!-- =================== PHOTOBOOTH =================== -->
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mea+Culpa&display=swap" rel="stylesheet">
 <style>
     #photobooth { position: relative; z-index: 1; height: 230vh; }   /* taller = slower printing */
     .pb-pin {
         position: sticky; top: 0; height: 100vh; height: 100svh;
         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    }
+    .pb-kiss {
+        position: absolute; top: 50%; left: calc(50% + 165px);
+        z-index: 4; font-size: clamp(3rem, 8vw, 6rem); line-height: 1;
+        opacity: 0; pointer-events: none; transform: scale(0);
+    }
+    .pb-kiss.is-popping { animation: pb-kiss-pop 770ms ease-out both; }
+    @keyframes pb-kiss-pop {
+        0% { opacity: 0; transform: scale(0) rotate(-25deg); }
+        20% { opacity: 1; transform: scale(1.4) rotate(10deg); }
+        29% { transform: scale(.82) rotate(-7deg); }
+        39% { transform: scale(1.12) rotate(4deg); }
+        49% { opacity: 1; transform: scale(1) rotate(0); }
+        100% { opacity: 0; transform: scale(4) rotate(12deg); }
+    }
+    @media (max-width: 600px) {
+        .pb-kiss { left: auto; right: 5vw; }
     }
     .pb-machine {
         --strip-h: max(240px, min(500px, calc(100vh - 270px)));
@@ -555,7 +572,7 @@ function createDiv(height, width) {
     }
     .pb-sign {
         position: relative; width: 210px; padding: 18px 26px; text-align: center;
-        font: 400 2.1rem/1 'Oswald', sans-serif; letter-spacing: .06em;
+        font: 400 3rem/.8 'Mea Culpa', sans-serif; letter-spacing: .08em;
     }
     .pb-sign p { margin: 0; color: inherit; }
     .pb-screw { position: absolute; width: 13px; height: 13px; border-radius: 50%; }
@@ -622,11 +639,12 @@ function createDiv(height, width) {
 
 <section id="photobooth" aria-label="Photobooth">
     <div class="pb-pin">
+        <span class="pb-kiss" aria-hidden="true">💋</span>
         <div class="pb-machine">
             <div class="pb-sign">
                 <span class="pb-screw"></span><span class="pb-screw"></span>
                 <span class="pb-screw"></span><span class="pb-screw"></span>
-                <p>PHOTOS<br>DELIVERED<br>HERE</p>
+                <p>Photos<br>delivered<br>here</p>
             </div>
             <div class="pb-tray">
                 <div class="pb-window">
@@ -644,6 +662,7 @@ function createDiv(height, width) {
 (function () {
     var booth = document.getElementById('photobooth');
     var strips = booth.querySelectorAll('.pb-strip');
+    var kiss = booth.querySelector('.pb-kiss');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     function clamp(n) { return Math.min(1, Math.max(0, n)); }
@@ -651,6 +670,7 @@ function createDiv(height, width) {
     function update() {
         var distance = booth.offsetHeight - window.innerHeight;
         var p = clamp(-booth.getBoundingClientRect().top / distance);   // 0 to 1 through the section
+        kiss.classList.toggle('is-popping', p > 0.7);   // pop the kiss when the strips are almost fully out
 
         strips.forEach(function (strip, i) {
             var out = clamp((p - i * 0.15) / 0.75);                      // second strip follows the first
