@@ -452,6 +452,7 @@ function createDiv(height, width) {
     <img src="images/gifz/believe-in-jellyfish.gif" alt="Believe in jellyfish" class="img-fluid" style="max-width:500px;">
 </div>
 
+
 <h2 class="post-h">CHOOSING FONTS</h2>
 <p>
     Exploring what fonts best suited me and the space I was trying to curate on my 
@@ -460,11 +461,11 @@ function createDiv(height, width) {
         Google Fonts</a>):
     </p>
 <ul>
-<li><span style="font-family:'VT323',monospace;">
+<li><span style="font-family:'VT323',monospace;background:#e4d9f4;padding:0.05em 0.2em;border-radius:0.2em;">
     "VT323"</span> <em>for headings:</em> chunky, pixelly, old-computer joy.</li>
-<li><span style="font-family:'Handjet',monospace;">
+<li><span style="font-family:'Handjet',monospace;background:#e4d9f4;padding:0.05em 0.2em;border-radius:0.2em;">
     <b>"Handjet"</b></span> <em>for body text:</em> still pixelly, but light enough to read in paragraphs.</li>
-<li><span style="font-family:'Mea Culpa',cursive;font-size:0.9em;">
+<li><span style="font-family:'Mea Culpa',cursive;font-size:0.9em;background:#e4d9f4;padding:0.05em 0.2em;border-radius:0.2em;">
     "Mea Culpa"</span> <em>for the photobooth sign:</em> swirly and a bit dramatic.</li>
 </ul>
 <div class="snip"><div class="snip-bar">
@@ -480,13 +481,14 @@ function createDiv(height, width) {
   --body-font: &quot;Handjet&quot;, monospace;
 }</code></pre></div>
 
+
 <h2 class="post-h">NEOCITIES, MY BELOVED!!</h2>
 <p>Being in the right generation to witness the second coming of the indie web has 
     been SUCH a blessing. Give it a search and you should see why. 
     So many people on <a href="https://neocities.org" target="_blank" rel="noopener noreferrer">Neocities</a> 
     are building odd, personal pages and openly sharing their code. YIPPEE! 
-    <br>My favourite treasure chest is <a href="https://scripted.neocities.org/menu" target="_blank" rel="noopener noreferrer">scripted resources</a>, 
-    which is where I found the next few things. (Where would I be without you?😭)</p>
+    <br>My favourite treasure chest is <a href="https://scripted.neocities.org/menu" target="_blank" rel="noopener noreferrer"><u>scripted.neocities.org</u></a>, 
+    which is where I found the next few things. <em>(Where would I be without you?😭)</em></p>
 
 <h3 class="post-h">#1 the bubble cursor!!</h3>
 <p>
@@ -502,13 +504,23 @@ var bubbles=66; // maximum number of bubbles on screen</code></pre></div>
 
 <h3 class="post-h">#2 text hover effects</h3>
 <p>
-    Both of these come from the Text Hover section of <a href="https://scripted.neocities.org/text" target="_blank" rel="noopener noreferrer">scripted’s text page</a>.
+    Both of these come from the Text Hover section of <a href="https://scripted.neocities.org/text" target="_blank" rel="noopener noreferrer">scripted resources' "text" page</a>.
 </p>
 <p>
-    <strong>The nav bar</strong> is based on “Background Color” --> 
-    hover over a link up top and see purple pour in from above (glorious).</p>
+    <strong>The nav bar</strong> is based on listed “Background Color” (under
+    "Text Hover//Background Color"). 
+    You can see this on my website when you hover over a link up top in the nav
+    bar and see purple pour in from above (glorious).
+    <br>To achieve this, I added the following CSS snippet to my stylesheet and 
+    wrapped the link in a <code>&lt;span class=&quot;navbar-nav&quot;&gt;</code> tag:
+</p>
+<p>
+     ### example (hover over) --> </em></strong>
+<span class="navbar-nav d-inline-flex" style="vertical-align: middle;"><a class="nav-link" href="#" style="color: #39ff14 !important;">
+    * you found me! *</a></span>
+</p>
 <div class="snip"><div class="snip-bar"><span>CSS</span><button type="button" class="snip-copy">copy</button></div><pre><code>.navbar-nav .nav-link {
-  color: var(--white-color);
+  color: #39ff14;  /*neon-green*/
   display: inline-block;
   box-shadow: inset 0 0 0 0 #FFABD9;
   transition: box-shadow ease 0.5s, color ease 0.5s;
@@ -516,12 +528,23 @@ var bubbles=66; // maximum number of bubbles on screen</code></pre></div>
 
 .navbar-nav .nav-link:hover {
   box-shadow: inset 0 50px 0 0 purple;
-  color: white;
+  color: #39ff14;  /*neon-green*/
 }</code></pre></div>
-<p><strong>“back to <em>Exploration</em>”</strong> is “Background Sideways”, 
-    with the colour swapped to purple (of course). 
-    The fill sweeps in from the left and slips out to the right. 
-    Add <code>class="text"</code> to a link:</p>
+<p>
+    The <strong>“back to <em>Exploration</em>”</strong> links at the end of each
+    blog post is a “Background Sideways” text effect, also from scripted.neocities.org
+    ("Text Hover//Background Sideways"), originally located at <a href="https://pastebin.com/Z7KgWz9K" rel="noopener noreferrer" target="_blank">https://pastebin.com/Z7KgWz9K</a>
+    by user DRACSLAURA.
+    I just swapped the colour to purple (of course). 
+    <br>The fill sweeps in from the left and slips out to the right. 
+    To achieve this, I added the following CSS snippet to my stylesheet
+    and wrapped the link in a <code>&lt;span class=&quot;text&quot;&gt;</code> tag:
+</p>
+    <p>
+        <strong><em>### example (hover over) --> </em></strong>
+        <a href="https://pastebin.com/Z7KgWz9K" rel="noopener noreferrer" class="text-secondary small text d-inline-block mt-4" data-aos="fade-up" data-aos-duration="600"  style="color: #39ff14 !important;">
+                        * wipe sideways link *</a>
+</p>
 <div class="snip"><div class="snip-bar"><span>CSS</span><button type="button" class="snip-copy">copy</button></div><pre><code>.text {
  position: relative;
 }
@@ -545,8 +568,14 @@ var bubbles=66; // maximum number of bubbles on screen</code></pre></div>
 <h3 class="post-h">#3 glowing text highlight</h3>
 <p>
     A wee bonus: the soft glow behind “Exploration” in the menu. 
-    Not interactive but ALSO from Neocities!
-    Wrap a word in <code>&lt;radial-glow&gt;</code> and add:</p>
+    Not interactive but ALSO from scripted.neocities.org (under "Text Styles//Mark 3").
+    Wrap a word in <code>&lt;radial-glow&gt;</code> and add the following CSS:</p>
+<p><strong><em>### example --> </em></strong> 
+    <radial-glow style="color: #39ff14 !important; background-color: #000; padding: 0.25em 0.5em;">
+        radial glow :)</radial-glow>
+    <strong style="color: #39ff14 !important; background-color: #000; padding: 0.25em 0.5em;">
+        no radial glow :(</strong>
+</p>
 <div class="snip"><div class="snip-bar"><span>CSS</span><button type="button" class="snip-copy">copy</button></div><pre><code>radial-glow {
   background-color: transparent;
   background-image: radial-gradient(purple 30%, transparent 70%);
@@ -562,6 +591,34 @@ var bubbles=66; // maximum number of bubbles on screen</code></pre></div>
     Paste the CSS into your stylesheet, then the HTML wherever you want a window. 
     —> the window is responsive and will shrink down to fit smaller screens.
 </p>
+<p>
+    <strong><em>### mini example --> </em></strong></p>
+<div class="win95" style="max-width: 340px; margin: 0.75rem auto 1.25rem;">
+    <div class="win95-titlebar">
+        <div class="win95-title">
+            <span aria-hidden="true">🧩</span>
+            <span>example win95-canvas</span>
+        </div>
+        <div class="win95-controls" aria-hidden="true">
+            <span class="win95-btn">_</span>
+            <span class="win95-btn">□</span>
+            <span class="win95-btn close">×</span>
+        </div>
+    </div>
+    <div class="win95-menubar" aria-hidden="true">
+        <span><u>P</u>ut</span>
+        <span><u>A</u>nything</span>
+        <span><u>H</u>ere!</span>
+        <span><u>B</u>ananas!!</span>
+    </div>
+    <div class="win95-canvas" style="padding: 0; height: 180px; display: grid; place-items: center;">
+        hell0 :)
+    </div>
+    <div class="win95-statusbar" aria-hidden="true">
+        <div>280 × 140 px</div>
+        <div>mini canvas example</div>
+    </div>
+</div>
 <div class="snip"><div class="snip-bar"><span>CSS</span><button type="button" class="snip-copy">copy</button></div><pre><code>/* =======================================
 RETRO WINDOW (Windows 95 / MS Paint style)
 ======================================= */
@@ -722,6 +779,13 @@ RETRO WINDOW (Windows 95 / MS Paint style)
     looking for a polished metal texture. One texture covers every metal part, 
     with a see-through tint layered on top to make each piece lighter or darker:
 </p>
+<div style="display:flex; gap:.5rem; align-items:center; margin:.5rem 0 1rem; padding:.75rem; border:2px inset #c0c0c0; background:#e5e5e5;">
+    <small style="color:#111; margin-right:.25rem;">
+        <strong>linear gradient samples</strong></small>
+    <span style="width:3.5rem; height:3.5rem; display:block; background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)),linear-gradient(135deg,#ddd,#777); border:1px solid #777;"></span>
+    <span style="width:3.5rem; height:3.5rem; display:block; background:linear-gradient(rgba(255,255,255,.08),rgba(0,0,0,.08)),linear-gradient(135deg,#ddd,#777); border:1px solid #777;"></span>
+    <span style="width:3.5rem; height:3.5rem; display:block; background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),linear-gradient(135deg,#ddd,#777); border:1px solid #777;"></span>
+</div>
 <div class="snip"><div class="snip-bar"><span>CSS</span><button type="button" class="snip-copy">copy</button></div><pre><code>.pb-sign, .pb-tray, .pb-window, .pb-bar, .pb-screw {
     border: 0;
     background-color: #999;
@@ -742,6 +806,10 @@ RETRO WINDOW (Windows 95 / MS Paint style)
     shadow on top of the strips, so they look like they are coming out from inside. 
     The screws are little circles with a slot each, turned at different angles.
 </p>
+<div style="margin:.5rem 0 1rem; padding:1.25rem; border:2px inset #c0c0c0; background:#ddd; text-align:center;">
+    <span style="display:inline-block; width:8rem; height:2.25rem; line-height:2.25rem; border-radius:.15rem; background:#aaa; color:#555; box-shadow:inset 2px 2px 2px rgba(255,255,255,.85), inset -2px -2px 3px rgba(0,0,0,.55), 0 8px 12px rgba(0,0,0,.45);">
+        <strong>raised box!</strong></span>
+</div>
 <div class="snip"><div class="snip-bar"><span>CSS</span><button type="button" class="snip-copy">copy</button></div><pre><code>.pb-sign, .pb-tray {   /* raised bevel */
     box-shadow: inset 2px 2px 2px rgba(255,255,255,.85), inset -2px -2px 3px rgba(0,0,0,.55), 0 8px 20px rgba(0,0,0,.5);
 }
@@ -765,6 +833,10 @@ RETRO WINDOW (Windows 95 / MS Paint style)
     That is the whole trick (a cheeky trick of the eye, really). The text is a bit 
     smaller than the sign, so it looks inset:
 </p>
+<div style="margin:.5rem 0 1rem; padding:.75rem; border:2px inset #c0c0c0; background:#999; text-align:center;">
+    <span style="color:#8c8c8c; font-size:2rem; font-weight:bold; text-shadow:-1px -1px 0 #fff,1px 1px 0 #3a3a3a,2px 2px 3px rgba(0,0,0,.55);">
+        EMBOSSED!</span>
+</div>
 <div class="snip"><div class="snip-bar"><span>CSS</span><button type="button" class="snip-copy">copy</button></div><pre><code>.pb-sign p {   /* embossed: lit from top left, shadow falling bottom right */
     color: #8c8c8c;
     text-shadow: -1px -1px 0 #fff, 1px 1px 0 #3a3a3a, 2px 2px 3px rgba(0,0,0,.55);
@@ -775,6 +847,14 @@ RETRO WINDOW (Windows 95 / MS Paint style)
     you scroll. A bit of JavaScript turns how far you have scrolled into how far each 
     strip has come out, with the second one following the first and a wee tilt on each.
 </p>
+<div style="margin:.5rem 0 1rem; padding:.75rem; border:2px inset #c0c0c0; background:#ddd;">
+    <small style="color:#111; margin-right:.25rem;">
+        <strong>a wee static render of what I was aiming for:</strong></small>
+    <div style="position:relative; width:7.5rem; height:4.5rem; margin:auto; overflow:hidden; border:4px solid #777; background:#222; box-shadow:inset 0 5px 10px rgba(0,0,0,.9);">
+        <div style="position:absolute; left:1.1rem; bottom:-1.8rem; width:2.1rem; height:5.2rem; background:linear-gradient(#eee 0 12%,#aaa 12% 20%,#eee 20% 32%,#999 32% 38%,#ddd 38%); border:2px solid #fff; transform:rotate(-1.5deg);"></div>
+        <div style="position:absolute; right:1.1rem; bottom:-2.6rem; width:2.1rem; height:5.2rem; background:linear-gradient(#ddd 0 12%,#aaa 12% 20%,#eee 20% 32%,#999 32% 38%,#ddd 38%); border:2px solid #fff; transform:rotate(1.2deg);"></div>
+    </div>
+</div>
 <div class="snip"><div class="snip-bar"><span>JavaScript</span><button type="button" class="snip-copy">copy</button></div><pre><code>function clamp(n) { return Math.min(1, Math.max(0, n)); }
 
 function update() {
@@ -799,6 +879,29 @@ update();</code></pre></div>
     and the emoji pops in, wobbles, then grows and fades away. 
     (Trying to emulate that cartoon kiss animation!)
 </p>
+<div style="margin:.5rem 0 1rem; padding:.75rem; border:2px inset #c0c0c0; background:#ddd; text-align:center;">
+    <small style="color:#111; margin-right:.25rem;">
+        <strong>for you ;)</strong></small>
+    <span class="kiss-demo" aria-label="animated kiss" style="display:inline-block; font-size:4rem; line-height:1;">💋</span>
+</div>
+<style>
+    .kiss-demo {
+        animation: kiss-demo-pop 2.4s ease-out infinite;
+        transform-origin: center;
+        will-change: transform, opacity, filter;
+    }
+    @keyframes kiss-demo-pop {
+        0%, 12% { opacity: 0; transform: translate(1rem, .5rem) scale(.15) rotate(-25deg); filter: blur(2px); }
+        24% { opacity: 1; transform: translate(-.1rem, -.15rem) scale(1.45) rotate(10deg); filter: blur(0); }
+        32% { transform: translate(.05rem, 0) scale(.82) rotate(-7deg); }
+        40% { transform: translate(0, 0) scale(1.12) rotate(4deg); }
+        48%, 58% { opacity: 1; transform: scale(1) rotate(-8deg); }
+        100% { opacity: 0; transform: translate(.25rem, -.65rem) scale(3.2) rotate(12deg); filter: blur(.5px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .kiss-demo { animation: none; transform: rotate(-8deg); }
+    }
+</style>
 <div class="snip"><div class="snip-bar"><span>CSS</span><button type="button" class="snip-copy">copy</button></div><pre><code>.pb-kiss {
     position: absolute; top: 50%; left: calc(50% + 165px);
     z-index: 4; font-size: clamp(3rem, 8vw, 6rem); line-height: 1;
@@ -821,6 +924,7 @@ update();</code></pre></div>
     If someone has asked their device to reduce motion, the scrolling animation and 
     kiss are switched off and the strips simply sit there. No big shakes :)
 </p>
+<div>°‧ 𓆝 𓆟 𓆞 ·｡</div>
 <p>
     I'll plop the whole code snippet below. Swap in your own texture and photo 
     strips. Note that my strip width is set to a fifth of its height, so adjust that if 
@@ -977,8 +1081,181 @@ update();</code></pre></div>
 &lt;/script&gt;</code></pre></div>
 </details>
 
+<p>
+    There are some other wee cute details in the code which I left out for brevity.
+    <em>For example:</em>
+    <br>* the screws on the sign
+    <br>* the little metal bar, which is a separate element that sits over the 
+    window and hides the strips until they emerge
+    <br>* the strips are actually two separate elements, so they can come out at 
+    slightly different times and tilt in opposite directions.
+    <br>...
+    <br>ALAS, I shall leave the rest for you to discover! 
+    <br><em>Please please please</em> try it out for yourself and have fun with 
+    this digital play — see what you can come up with! (Show me if you do!)
+</p>
 
-<h2 class="post-h"><em>and with that, I bid you adieu!</em> <br>until next year, my lovelies :)</h2>
+<!-- =================== PHOTOBOOTH =================== -->
+<link href="https://fonts.googleapis.com/css2?family=Mea+Culpa&display=swap" rel="stylesheet">
+<style>
+    #photobooth { --pb-scale: 0.8; position: relative; z-index: 1; height: 230vh; }   /* 1 = original size *//* taller = slower printing */
+    .pb-pin {
+        position: sticky; top: 0; height: 100vh; height: 100svh;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    }
+    .pb-kiss {
+        position: absolute; top: 50%; left: calc(50% + 165px);
+        z-index: 4; font-size: clamp(3rem, 8vw, 6rem); line-height: 1;
+        opacity: 0; pointer-events: none; transform: scale(0);
+    }
+    .pb-kiss.is-popping { animation: pb-kiss-pop 770ms ease-out both; }
+    @keyframes pb-kiss-pop {
+        0% { opacity: 0; transform: scale(0) rotate(-25deg); }
+        20% { opacity: 1; transform: scale(1.4) rotate(10deg); }
+        29% { transform: scale(.82) rotate(-7deg); }
+        39% { transform: scale(1.12) rotate(4deg); }
+        49% { opacity: 1; transform: scale(1) rotate(0); }
+        100% { opacity: 0; transform: scale(4) rotate(12deg); }
+    }
+    @media (max-width: 600px) {
+        .pb-kiss { left: auto; right: 5vw; }
+    }
+    .pb-machine {
+        --strip-h: max(240px, min(500px, calc(100vh - 270px)));
+        --strip-w: calc(var(--strip-h) * 0.2);
+        display: flex; flex-direction: column; align-items: center; gap: 16px;
+    }
+    .pb-sign, .pb-tray, .pb-window {
+        background: #f6f6f6; border: 4px solid #0a0a0a;
+        border-radius: 5px 8px 4px 7px / 7px 4px 8px 5px;   /* slightly wonky, hand-drawn */
+    }
+    .pb-sign {
+        position: relative; width: 210px; padding: 18px 26px; text-align: center;
+        font: 400 3rem/.8 'Mea Culpa', sans-serif; letter-spacing: .08em;
+    }
+    .pb-sign p { margin: 0; color: inherit; }
+    .pb-screw { position: absolute; width: 13px; height: 13px; border-radius: 50%; }
+    .pb-screw:nth-child(1) { top: 9px; left: 9px; --angle: 18deg; }
+    .pb-screw:nth-child(2) { top: 9px; right: 9px; --angle: -52deg; }
+    .pb-screw:nth-child(3) { bottom: 9px; left: 9px; --angle: 79deg; }
+    .pb-screw:nth-child(4) { bottom: 9px; right: 9px; --angle: -9deg; }
+    .pb-tray { padding: 13px 14px; }   /* width of the outer metal frame */
+    .pb-window {
+        position: relative; overflow: hidden;   /* hides the strips until they come out */
+        width: calc(var(--strip-w) * 2 + 54px); height: calc(var(--strip-h) + 80px);
+    }
+    .pb-strip {
+        position: absolute; top: 64px; height: var(--strip-h); width: var(--strip-w);
+        box-shadow: 0 3px 10px rgba(0,0,0,.35); will-change: transform;
+    }
+    .pb-strip-1 { left: 10px; }
+    .pb-strip-2 { right: 10px; }
+    .pb-bar { position: absolute; background: #929292; border: 3px solid #0a0a0a; z-index: 2; }
+    .pb-bar-h { top: 42px; left: -4px; right: -4px; height: 15px; }
+    .pb-bar-v { top: 54px; bottom: -4px; left: calc(50% - 7px); width: 14px; border-top: 0; }
+
+    /* ---- polished metal finish ---- */
+    .pb-sign, .pb-tray, .pb-window, .pb-bar, .pb-screw {
+        border: 0;
+        background-color: #999;
+        background-image: var(--tint), url("images/photobooth/polished-metal.jpg");
+        background-size: cover;
+    }
+    .pb-sign {   /* brightened so the lettering stays readable */
+        --tint: linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4));
+        background-position: center 85%;
+    }
+    .pb-tray { --tint: linear-gradient(rgba(255,255,255,.08), rgba(0,0,0,.08)); background-position: center; }
+    .pb-window { --tint: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)); background-position: center 60%; }   /* darker = recessed */
+    .pb-bar { --tint: linear-gradient(rgba(255,255,255,.2), rgba(255,255,255,.2)); background-position: top; }
+    .pb-sign, .pb-tray {   /* raised bevel */
+        box-shadow: inset 2px 2px 2px rgba(255,255,255,.85), inset -2px -2px 3px rgba(0,0,0,.55), 0 8px 20px rgba(0,0,0,.5);
+    }
+    .pb-window::after {    /* inner shadow that sits over the strips as they emerge */
+        content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+        box-shadow: inset 0 5px 10px rgba(0,0,0,.7), inset 0 -1px 2px rgba(255,255,255,.5);
+    }
+    .pb-bar { box-shadow: inset 1px 1px 1px rgba(255,255,255,.9), inset -1px -1px 2px rgba(0,0,0,.5), 0 2px 5px rgba(0,0,0,.45); }
+    .pb-bar-v { box-shadow: inset 1px 0 1px rgba(255,255,255,.9), inset -1px 0 2px rgba(0,0,0,.5), 2px 0 5px rgba(0,0,0,.35); }
+    .pb-screw {
+        --tint: radial-gradient(circle at 35% 30%, rgba(255,255,255,.85), rgba(0,0,0,.4));
+        box-shadow: inset 0 0 1px rgba(0,0,0,.6), 0 1px 1px rgba(255,255,255,.7), 0 -1px 1px rgba(0,0,0,.5);
+    }
+    .pb-screw::after {     /* screw slot, angle set per screw above */
+        content: ""; position: absolute; left: 1px; right: 1px; top: 5px; height: 1.5px;
+        background: #2a2a2a; box-shadow: 0 1px 0 rgba(255,255,255,.6); transform: rotate(var(--angle));
+    }
+    .pb-sign p {   /* embossed: lit from top left, shadow falling bottom right */
+        color: #8c8c8c;
+        text-shadow: -1px -1px 0 #fff, 1px 1px 0 #3a3a3a, 2px 2px 3px rgba(0,0,0,.55);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #photobooth { height: auto; }
+        .pb-pin { position: static; height: auto; padding: 2rem 0; }
+    }
+</style>
+
+<section id="photobooth" aria-label="Photobooth">
+    <div class="pb-pin">
+        <span class="pb-kiss" aria-hidden="true">💋</span>
+        <div class="pb-machine">
+            <div class="pb-sign">
+                <span class="pb-screw"></span><span class="pb-screw"></span>
+                <span class="pb-screw"></span><span class="pb-screw"></span>
+                <p>Photos<br>delivered<br>here</p>
+            </div>
+            <div class="pb-tray">
+                <div class="pb-window">
+                    <img class="pb-strip pb-strip-1" src="images/photobooth/bwstrip1-hazelvanderwalle.jpeg" alt="Photobooth strip of Hazel pulling faces and making peace signs">
+                    <img class="pb-strip pb-strip-2" src="images/photobooth/bwstrip2-hazelvanderwalle.jpeg" alt="Photobooth strip of Hazel blowing a kiss and grinning">
+                    <div class="pb-bar pb-bar-h"></div>
+                    <div class="pb-bar pb-bar-v"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+(function () {
+    var booth = document.getElementById('photobooth');
+    var strips = booth.querySelectorAll('.pb-strip');
+    var kiss = booth.querySelector('.pb-kiss');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    function clamp(n) { return Math.min(1, Math.max(0, n)); }
+
+    function update() {
+        var distance = booth.offsetHeight - window.innerHeight;
+        var p = clamp(-booth.getBoundingClientRect().top / distance);   // 0 to 1 through the section
+        kiss.classList.toggle('is-popping', p > 0.7);   // pop the kiss when the strips are almost fully out
+
+        strips.forEach(function (strip, i) {
+            var out = clamp((p - i * 0.15) / 0.75);                      // second strip follows the first
+            var y = -(1 - out) * (strip.offsetHeight + 80);             // starts fully hidden above
+            var tilt = (i ? 1.2 : -1.5) * out;
+            strip.style.transform = 'translateY(' + y + 'px) rotate(' + tilt + 'deg)';
+        });
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+})();
+</script>
+<!-- ================= END PHOTOBOOTH ================= -->
+
+<p>
+    <br>PRO TIP: one of the many super awesome things about having a GitHub based website is that you 
+    can go and see the repository for this WHOLE website for yourself! Seriously, if you haven't
+    already, go have a browse... snoop on me! <a href="https://github.com/HazelvdW/HazelvdW.github.io" target="_blank" rel="noopener noreferrer">
+        github.com/HazelvdW/HazelvdW.github.io</a> It's openly available for a reason, cutie ;)
+    <br>You can inspect separate elements or "fork" the whole repo... Can't say I'm not generous! 🧞‍♀️
+</p>
+
+
+<h2 class="post-h"><em>with that, I bid you adieu!</em> <br>until next year, my lovelies :)</h2>
 <p>
     To leave you with a wee nugget of encouragement: 
     I knew <em>none</em> of how this worked before I started. In fact, I had zero 
